@@ -21,6 +21,7 @@ enum AttendanceStatus: String, CaseIterable, Identifiable, Codable, Hashable {
     case saved
     case wantToGo
     case attended
+    case going
 
     var id: String { rawValue }
 
@@ -31,7 +32,9 @@ enum AttendanceStatus: String, CaseIterable, Identifiable, Codable, Hashable {
         case .saved:
             "Saved"
         case .wantToGo:
-            "Want to Go"
+            "Interested"
+        case .going:
+            "Going"
         case .attended:
             "Attended"
         }
@@ -44,7 +47,9 @@ enum AttendanceStatus: String, CaseIterable, Identifiable, Codable, Hashable {
         case .saved:
             "bookmark.fill"
         case .wantToGo:
-            "sparkles"
+            "star"
+        case .going:
+            "calendar.badge.checkmark"
         case .attended:
             "checkmark.seal.fill"
         }
@@ -97,6 +102,11 @@ final class WLFestival {
     var attendedDate: Date?
     var createdAt: Date
     var updatedAt: Date
+    var catalogSourceURL: String?
+    var catalogSeriesID: String?
+    var editionLabel: String?
+    var manualEditionYear: Int?
+    var manualDatesKnown: Bool?
 
     init(
         id: String,
@@ -192,7 +202,7 @@ final class WLFestival {
     }
 
     var cityState: String {
-        "\(city), \(state)"
+        [city, state].filter { !$0.isEmpty }.joined(separator: ", ")
     }
 
     var editionYear: Int {
@@ -261,6 +271,8 @@ final class WLReview {
     var isCurrentUser: Bool
     var createdAt: Date
     var updatedAt: Date
+    // Legacy reviews have a score. New notes may omit it.
+    var omitsOverallScore: Bool?
 
     init(
         id: String,

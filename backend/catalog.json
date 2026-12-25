@@ -1,0 +1,283 @@
+[
+  {
+    "id": "catalog-edc-las-vegas-2026",
+    "series": "edc-las-vegas",
+    "name": "EDC Las Vegas",
+    "label": null,
+    "city": "Las Vegas",
+    "region": "NV",
+    "venue": "Las Vegas Motor Speedway",
+    "start": "2026-05-15",
+    "end": "2026-05-17",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [
+      "Kaskade",
+      "John Summit",
+      "Martin Garrix",
+      "Underworld",
+      "Seven Lions"
+    ],
+    "source": "https://press.insomniac.com/blog/edc-las-vegas-2026-drops-200-artist-lineup-for-30th-anniversary-this-may"
+  },
+  {
+    "id": "catalog-edc-las-vegas-2027-dusk",
+    "series": "edc-las-vegas",
+    "name": "EDC Las Vegas",
+    "label": "Dusk",
+    "city": "Las Vegas",
+    "region": "NV",
+    "venue": "Las Vegas Motor Speedway",
+    "start": "2027-05-14",
+    "end": "2027-05-16",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://press.insomniac.com/blog/insomniac-announces-12-days-of-edc-2027-dusk-till-dawn-in-las-vegas-may-13-24"
+  },
+  {
+    "id": "catalog-edc-las-vegas-2027-dawn",
+    "series": "edc-las-vegas",
+    "name": "EDC Las Vegas",
+    "label": "Dawn",
+    "city": "Las Vegas",
+    "region": "NV",
+    "venue": "Las Vegas Motor Speedway",
+    "start": "2027-05-21",
+    "end": "2027-05-23",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://press.insomniac.com/blog/insomniac-announces-12-days-of-edc-2027-dusk-till-dawn-in-las-vegas-may-13-24"
+  },
+  {
+    "id": "catalog-beyond-socal-2026",
+    "series": "beyond-socal",
+    "name": "Beyond Wonderland SoCal",
+    "label": null,
+    "city": "San Bernardino",
+    "region": "CA",
+    "venue": "NOS Events Center",
+    "start": "2026-03-27",
+    "end": "2026-03-28",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [
+      "GRiZ"
+    ],
+    "source": "https://press.insomniac.com/blog/beyond-wonderland-socal-announces-full-lineup-for-2026-edition-at-nos-event-center"
+  },
+  {
+    "id": "catalog-coachella-2027-w1",
+    "series": "coachella",
+    "name": "Coachella",
+    "label": "Weekend 1",
+    "city": "Indio",
+    "region": "CA",
+    "venue": "Empire Polo Club",
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "genres": [
+      "Pop",
+      "Indie",
+      "Electronic"
+    ],
+    "artists": [
+      "Dua Lipa",
+      "SZA",
+      "Barry Can't Swim"
+    ],
+    "source": "https://www.coachella.com/lineup"
+  },
+  {
+    "id": "catalog-coachella-2027-w2",
+    "series": "coachella",
+    "name": "Coachella",
+    "label": "Weekend 2",
+    "city": "Indio",
+    "region": "CA",
+    "venue": "Empire Polo Club",
+    "start": "2027-04-16",
+    "end": "2027-04-18",
+    "genres": [
+      "Pop",
+      "Indie",
+      "Electronic"
+    ],
+    "artists": [
+      "Dua Lipa",
+      "SZA",
+      "Barry Can't Swim"
+    ],
+    "source": "https://www.coachella.com/lineup"
+  },
+  {
+    "id": "catalog-ultra-miami-2027",
+    "series": "ultra-miami",
+    "name": "Ultra Music Festival",
+    "label": null,
+    "city": "Miami",
+    "region": "FL",
+    "venue": "Bayfront Park",
+    "start": "2027-03-26",
+    "end": "2027-03-28",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [
+      "Pretty Lights",
+      "Kaskade",
+      "ROMY"
+    ],
+    "source": "https://ultramusicfestival.com/lineup"
+  },
+  {
+    "id": "catalog-ultra-miami-2026",
+    "series": "ultra-miami",
+    "name": "Ultra Music Festival",
+    "label": null,
+    "city": "Miami",
+    "region": "FL",
+    "venue": "Bayfront Park",
+    "start": "2026-03-27",
+    "end": "2026-03-29",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [
+      "Dennis Cruz B2B Seth Troxler",
+      "Juliet Fox"
+    ],
+    "source": "https://ultramusicfestival.com/news/ultra-music-festival-reveals-phase-3-lineup-for-2026-edition"
+  },
+  {
+    "id": "catalog-beyond-socal-2027",
+    "series": "beyond-socal",
+    "name": "Beyond Wonderland SoCal",
+    "label": null,
+    "city": "San Bernardino",
+    "region": "CA",
+    "venue": "NOS Events Center",
+    "start": "2027-03-26",
+    "end": "2027-03-27",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://www.insomniac.com/events/beyond-wonderland-southern-california-2027-2027-03-26-san-bernardino-ca/"
+  },
+  {
+    "id": "catalog-movement-detroit-2027",
+    "series": "movement-detroit",
+    "name": "Movement Music Festival",
+    "label": null,
+    "city": "Detroit",
+    "region": "MI",
+    "venue": "Hart Plaza",
+    "start": "2027-05-29",
+    "end": "2027-05-31",
+    "genres": [
+      "Electronic",
+      "Techno"
+    ],
+    "artists": [],
+    "source": "https://movementfestival.com/guide/hours-and-info"
+  },
+  {
+    "id": "catalog-beyond-gorge-2027",
+    "series": "beyond-gorge",
+    "name": "Beyond Wonderland at the Gorge",
+    "label": null,
+    "city": "George",
+    "region": "WA",
+    "venue": "Gorge Amphitheatre",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [
+      "ATLiens",
+      "I Hate Models",
+      "Illenium",
+      "Lilly Palmer",
+      "Tape B"
+    ],
+    "source": "https://www.insomniac.com/events/beyond-wonderland-at-the-gorge-2027-2027-06-26-george-wa/"
+  },
+  {
+    "id": "catalog-beyond-midwest-2027",
+    "series": "beyond-midwest",
+    "name": "Beyond Wonderland Midwest",
+    "label": null,
+    "city": "Joliet",
+    "region": "IL",
+    "venue": "Chicagoland Speedway",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://press.insomniac.com/blog/beyond-wonderland-midwest-expands-to-three-days-debuts-new-venue-for-2027-edition"
+  },
+  {
+    "id": "catalog-boo-seattle-2026",
+    "series": "boo-seattle",
+    "name": "BOO Seattle",
+    "label": null,
+    "city": "Seattle",
+    "region": "WA",
+    "venue": "WAMU Theater",
+    "start": "2026-10-30",
+    "end": "2026-10-31",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://seattle.boo-halloween.com/"
+  },
+  {
+    "id": "catalog-forbidden-kingdom-2027",
+    "series": "forbidden-kingdom",
+    "name": "Forbidden Kingdom",
+    "label": null,
+    "city": "Orlando",
+    "region": "FL",
+    "venue": "Central Florida Fairgrounds",
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "genres": [
+      "Electronic",
+      "Bass"
+    ],
+    "artists": [
+      "ALLEYCVT",
+      "Excision",
+      "Ray Volpe",
+      "SVDDEN DEATH",
+      "Wooli"
+    ],
+    "source": "https://press.insomniac.com/blog/forbidden-kingdom-reveals-100-artist-lineup-for-2027-edition-april-23---25"
+  },
+  {
+    "id": "catalog-electric-forest-2027",
+    "series": "electric-forest",
+    "name": "Electric Forest",
+    "label": null,
+    "city": "Rothbury",
+    "region": "MI",
+    "venue": "Double JJ Resort",
+    "start": "2027-06-24",
+    "end": "2027-06-27",
+    "genres": [
+      "Electronic"
+    ],
+    "artists": [],
+    "source": "https://electricforest.com/register/"
+  }
+]

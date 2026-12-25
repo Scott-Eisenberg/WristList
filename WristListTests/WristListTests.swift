@@ -462,6 +462,6 @@ struct WristListTests {
         let schema = Schema(WristlistDataController.schemaModels)
         let configuration = ModelConfiguration("WristListTests-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [configuration])
-        return container.mainContext
+        return ModelContext(container)
     }
 }

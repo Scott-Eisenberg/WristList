@@ -2,89 +2,63 @@ import SwiftData
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @AppStorage("appearancePreference") private var appearancePreferenceRaw = AppearancePreference.system.rawValue
-    @Query private var festivals: [WLFestival]
-    @Query private var profiles: [WLProfile]
-
-    @State private var selectedTab = AppTab.home
-    @State private var lastContentTab = AppTab.home
-    @State private var isShowingLogFlow = false
-    @State private var seedError: String?
-
-    private var profile: WLProfile? {
-        profiles.first { $0.id == WristlistDataController.currentUserID } ?? profiles.first
-    }
-
-    private var preferredColorScheme: ColorScheme? {
-        AppearancePreference(rawValue: appearancePreferenceRaw)?.colorScheme
-    }
+    @Environment(\.modelContext) private var context
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("appearancePreference") private var appearancePreference = AppearancePreference.system.rawValue
+    @State private var community = CommunitySession()
+    @State private var started = false
+    @State private var failure: String?
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            Tab("Home", systemImage: "person.2.fill", value: AppTab.home) {
-                FeedView()
-            }
-
-            Tab("Explore", systemImage: "safari.fill", value: AppTab.explore) {
-                DiscoverView()
-            }
-
-            Tab("Log", systemImage: "plus.circle.fill", value: AppTab.log) {
-                Color.clear
-                    .accessibilityHidden(true)
-            }
-
-            Tab("My Festivals", systemImage: "list.number", value: AppTab.myFestivals) {
-                MyListView()
-            }
-
-            Tab("Profile", systemImage: "person.crop.circle", value: AppTab.profile) {
-                ProfileView()
-            }
-        }
-        .tabViewStyle(.tabBarOnly)
-        .tint(WristlistTheme.brand)
-        .preferredColorScheme(preferredColorScheme)
-        .onChange(of: selectedTab) { _, newTab in
-            if newTab == .log {
-                selectedTab = lastContentTab
-                isShowingLogFlow = true
-            } else {
-                lastContentTab = newTab
-            }
-        }
-        .sheet(isPresented: $isShowingLogFlow) {
-            ReviewFlowView(festivals: festivals, profile: profile)
-        }
-        .task {
-            do {
-                try WristlistDataController.seedIfNeeded(in: modelContext)
-            } catch {
-                seedError = error.localizedDescription
-            }
-        }
-        .alert("Couldn’t open Wristlist", isPresented: Binding(
-            get: { seedError != nil },
-            set: { isPresented in
-                if !isPresented {
-                    seedError = nil
+        Group {
+            if started {
+                TabView {
+                    Tab("Discover", systemImage: "magnifyingglass") {
+                        EditionDiscoveryView()
+                    }
+                    Tab("My Festivals", systemImage: "list.number") {
+                        PersonalFestivalsView()
+                    }
+                    Tab("Friends", systemImage: "person.2") {
+                        CommunityView()
+                    }
+                    Tab("Passport", systemImage: "book.closed") {
+                        PassportView()
+                    }
                 }
+                .tabViewStyle(.sidebarAdaptable)
+            } else if let failure {
+                ContentUnavailableView {
+                    Label("Couldn’t open WristList", systemImage: "externaldrive.badge.exclamationmark")
+                } description: {
+                    Text(failure)
+                } actions: {
+                    Button("Retry", action: prepare).buttonStyle(.borderedProminent).tint(WristlistTheme.brand)
+                }
+            } else {
+                ProgressView("Opening WristList")
             }
-        )) {
-            Button("OK", role: .cancel) { }
-        } message: {
-            Text(seedError ?? "Your festival data could not be loaded.")
+        }
+        .tint(colorScheme == .dark ? Color(red: 1, green: 0.58, blue: 0.45) : WristlistTheme.brand)
+        .preferredColorScheme(AppearancePreference(rawValue: appearancePreference)?.colorScheme)
+        .environment(community)
+        .task { if !started { prepare() } }
+        .task(id: started) {
+            if started { await community.restoreSession() }
         }
     }
-}
 
-private enum AppTab: Hashable {
-    case home
-    case explore
-    case log
-    case myFestivals
-    case profile
+    private func prepare() {
+        do {
+            try FestivalCatalog.install(in: context)
+            _ = try PassportStore.profile(in: context)
+            failure = nil
+            started = true
+        } catch {
+            context.rollback()
+            failure = "Your local data couldn’t be loaded. Try reopening the app."
+        }
+    }
 }
 
 // Retained for the standalone journal previews and compatibility with JournalHome.
@@ -106,9 +80,4 @@ enum JournalTab: String, CaseIterable, Identifiable {
         case .profile: "person.crop.circle"
         }
     }
-}
-
-#Preview("Wristlist") {
-    ContentView()
-        .modelContainer(PreviewContainerFactory.makeContainer())
 }
